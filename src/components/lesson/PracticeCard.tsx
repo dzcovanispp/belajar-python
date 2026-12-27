@@ -13,7 +13,7 @@ export default function PracticeCard({
   index: number
 }) {
   return (
-    <article className="rounded-2xl border border-line bg-surface p-5 shadow-[0_8px_24px_-14px_rgba(37,48,42,0.28)]">
+    <article className="rounded-2xl border border-line bg-surface p-5 shadow-[0_8px_24px_-14px_rgba(30,41,59,0.28)]">
       <h3 className="flex items-start gap-2.5 text-base font-semibold text-ink">
         <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-soft text-xs font-bold text-soft-ink">
           {index + 1}

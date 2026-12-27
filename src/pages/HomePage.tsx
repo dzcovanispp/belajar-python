@@ -94,7 +94,7 @@ export default function HomePage() {
               <Link
                 key={section.id}
                 to={first ? routes.materi(first.slug) : routes.home}
-                className="group flex flex-col rounded-2xl border border-line bg-surface p-5 shadow-[0_8px_24px_-14px_rgba(37,48,42,0.28)] transition-all hover:-translate-y-0.5 hover:border-hero-to/60"
+                className="group flex flex-col rounded-2xl border border-line bg-surface p-5 shadow-[0_8px_24px_-14px_rgba(30,41,59,0.28)] transition-all hover:-translate-y-0.5 hover:border-hero-to/60"
               >
                 <div className="flex items-start gap-3">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-soft text-base font-bold text-soft-ink">

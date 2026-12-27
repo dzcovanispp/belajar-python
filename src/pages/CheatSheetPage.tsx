@@ -85,7 +85,7 @@ export default function CheatSheetPage() {
   return (
     <Container className="py-8">
       {/* Judul + kotak cari */}
-      <div className="rounded-2xl border border-line bg-surface p-5 shadow-[0_8px_24px_-14px_rgba(37,48,42,0.28)]">
+      <div className="rounded-2xl border border-line bg-surface p-5 shadow-[0_8px_24px_-14px_rgba(30,41,59,0.28)]">
         <div className="flex items-start gap-3">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-soft text-soft-ink">
             <FileCode2 className="h-5 w-5" aria-hidden="true" />
@@ -158,7 +158,7 @@ export default function CheatSheetPage() {
                       {group.items.map((item) => (
                         <div
                           key={item.code}
-                          className="min-w-0 rounded-2xl border border-line bg-surface p-3 shadow-[0_8px_24px_-14px_rgba(37,48,42,0.28)]"
+                          className="min-w-0 rounded-2xl border border-line bg-surface p-3 shadow-[0_8px_24px_-14px_rgba(30,41,59,0.28)]"
                         >
                           <CodeBlock code={item.code} hideHeader />
                           <p className="mt-2 px-1 text-sm leading-snug text-ink-muted">

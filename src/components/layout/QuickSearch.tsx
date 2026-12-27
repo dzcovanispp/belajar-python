@@ -115,7 +115,7 @@ export default function QuickSearch({ open, onClose }: QuickSearchProps) {
     >
       <div
         ref={dialogRef}
-        className="w-full max-w-lg overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_24px_60px_-20px_rgba(37,48,42,0.5)]"
+        className="w-full max-w-lg overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_24px_60px_-20px_rgba(30,41,59,0.5)]"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="flex items-center gap-2 border-b border-line px-4 py-3">

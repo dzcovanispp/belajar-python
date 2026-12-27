@@ -63,7 +63,7 @@ function highlightPerLine(code: string): Segment[][] {
 }
 
 /**
- * Blok kode Python dengan latar gelap lembut (#242B26) dan highlight sintaks
+ * Blok kode Python dengan latar gelap lembut (#1B2430) dan highlight sintaks
  * memakai grammar Python bawaan highlight.js.
  * Kalau `lines` diisi, klik satu baris untuk melihat kolom penjelasan di bawahnya.
  */
@@ -99,7 +99,7 @@ export default function CodeBlock({
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl bg-code shadow-[0_12px_30px_-18px_rgba(37,48,42,0.6)]">
+    <div className="overflow-hidden rounded-2xl bg-code shadow-[0_12px_30px_-18px_rgba(30,41,59,0.6)]">
       {!hideHeader && (
         <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-2">
           <span className="text-xs font-medium text-white/70">

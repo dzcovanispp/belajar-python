@@ -1,34 +1,34 @@
-/* Tema: Sage (hijau daun redup) — terang, kalem, kontras tervalidasi WCAG AA. */
+/* Tema: Biru–Kuning–Putih — terang, lembut, kontras tervalidasi WCAG AA. */
 @import "tailwindcss";
 
 @theme {
   /* Warna dasar */
-  --color-page: #f6f7f3;
+  --color-page: #f5f8fc;
   --color-surface: #ffffff;
-  --color-line: #dfe4dc;
+  --color-line: #e2e8f0;
 
-  /* Hijau sage */
-  --color-hero-from: #4f7a59;
-  --color-hero-to: #54805e;
-  --color-soft: #eaf0e8;
-  --color-soft-ink: #3a5a41;
+  /* Biru */
+  --color-hero-from: #1d4e89;
+  --color-hero-to: #2f6db5;
+  --color-soft: #eaf2ff;
+  --color-soft-ink: #2553a6;
 
-  /* Aksen tombol utama (teks putih 4.93:1) */
-  --color-accent: #4f7a59;
-  --color-accent-hover: #436a4c;
+  /* Aksen tombol utama (biru; teks putih 5.75:1) */
+  --color-accent: #2667b0;
+  --color-accent-hover: #1f5a9e;
 
-  /* Tombol di atas hero (krem lembut, teks gelap 12:1) */
-  --color-cream: #f8f1e1;
-  --color-cream-hover: #efe6d2;
+  /* Tombol di atas hero (kuning lembut, teks gelap 10.7:1) */
+  --color-cream: #ffd966;
+  --color-cream-hover: #f7cc4e;
 
-  /* Kotak peringatan "Hati-hati!" (teks 7.1:1) */
-  --color-warn-soft: #f8f1e1;
-  --color-warn-ink: #6b4a12;
+  /* Kotak peringatan "Hati-hati!" (teks 6.5:1) */
+  --color-warn-soft: #fff8e1;
+  --color-warn-ink: #7a5200;
 
   /* Teks & kode */
-  --color-ink: #25302a;
-  --color-ink-muted: #64746a;
-  --color-code: #242b26;
+  --color-ink: #1e293b;
+  --color-ink-muted: #5a6b82;
+  --color-code: #1b2430;
 
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
@@ -58,37 +58,37 @@
 @layer utilities {
   .scroll-soft {
     scrollbar-width: thin;
-    scrollbar-color: #c3ccc2 transparent;
+    scrollbar-color: #c3cedc transparent;
   }
 }
 
-/* Warna sintaks Python di atas latar gelap lembut (#242B26),
-   seluruhnya keluarga sage agar tidak mencolok. Semua >= 4.5:1. */
+/* Warna sintaks Python di atas latar gelap lembut (#1B2430),
+   keluarga biru–kuning agar tidak mencolok. Semua >= 4.5:1. */
 .hljs-comment,
 .hljs-quote {
-  color: #8b9a8e;
+  color: #93a5ba;
   font-style: italic;
 }
 
 .hljs-keyword,
 .hljs-meta .hljs-keyword {
-  color: #a8d5b5;
+  color: #7db8f0;
 }
 
 .hljs-built_in,
 .hljs-title.class_,
 .hljs-type {
-  color: #cfe8d6;
+  color: #bfd9f5;
 }
 
 .hljs-string,
 .hljs-meta .hljs-string {
-  color: #e8d3a0;
+  color: #f2d98b;
 }
 
 .hljs-number,
 .hljs-literal {
-  color: #f0c987;
+  color: #f5c24b;
 }
 
 .hljs-title.function_,
@@ -98,15 +98,15 @@
 }
 
 .hljs-params {
-  color: #d9e6dc;
+  color: #d6e3f2;
 }
 
 .hljs-meta,
 .hljs-meta .hljs-string {
-  color: #b7d8c0;
+  color: #9cc4ee;
 }
 
 .hljs-operator,
 .hljs-punctuation {
-  color: #c2ccc4;
+  color: #c2cedb;
 }
