@@ -82,7 +82,7 @@ const content: Record<string, LessonContent> = {
     keywords: ['append', 'sort', 'slice', 'remove', 'pop'],
     parts: [
       {
-        part: 'buah.append("pisang")',
+        part: 'buah.append("mangga")',
         role: 'Menambah satu isi baru ke paling akhir list.',
       },
       {

@@ -13,9 +13,11 @@ import {
   totalSections,
 } from '../data/sections/catalog'
 import { useProgress } from '../hooks/useProgress'
+import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { routes } from '../routes'
 
 export default function HomePage() {
+  useDocumentTitle()
   const { completed, lastLessonId, hasProgress } = useProgress()
   const doneCount = countCompletedLessons(completed)
   const percent =
@@ -70,7 +72,7 @@ export default function HomePage() {
             {allDone && (
               <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-medium text-soft-ink">
                 <CheckCircle2
-                  className="h-3.5 w-3.5 text-emerald-700"
+                  className="h-3.5 w-3.5 text-soft-ink"
                   aria-hidden="true"
                 />
                 Semua materi sudah selesai.
@@ -118,7 +120,7 @@ export default function HomePage() {
                   >
                     {finished && (
                       <CheckCircle2
-                        className="h-4 w-4 text-emerald-700"
+                        className="h-4 w-4 text-soft-ink"
                         aria-hidden="true"
                       />
                     )}

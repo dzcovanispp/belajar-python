@@ -6,22 +6,27 @@ import HomePage from './pages/HomePage'
 import LessonPage from './pages/LessonPage'
 import { routes } from './routes'
 
-/** Ambil elemen dari hash URL dengan aman; hash yang bukan id valid tidak boleh bikin crash. */
+/**
+ * Cari elemen berdasarkan id dari hash URL tanpa melempar error.
+ * Hash seperti `#123` atau `#peta%20bagian` cuma menghasilkan null, tidak bikin halaman blank.
+ */
 function findTarget(hash: string): Element | null {
   try {
-    return document.querySelector(hash)
+    const id = decodeURIComponent(hash.slice(1))
+    return id ? document.getElementById(id) : null
   } catch {
     return null
   }
 }
 
-/** Scroll ke anchor (#peta-bagian) setelah pindah halaman. */
+/** Scroll ke anchor (#peta-bagian) setelah pindah halaman, atau ke atas untuk halaman baru. */
 function ScrollToHash() {
   const { pathname, hash, key } = useLocation()
 
   useEffect(() => {
     if (!hash) {
-      window.scrollTo({ top: 0, behavior: 'auto' })
+      // 'instant' supaya halaman baru langsung terlihat dari atas, tidak meluncur pelan.
+      window.scrollTo({ top: 0, behavior: 'instant' })
       return
     }
     const target = findTarget(hash)

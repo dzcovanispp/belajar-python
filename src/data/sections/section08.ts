@@ -86,11 +86,11 @@ const content: Record<string, LessonContent> = {
     keywords: ['init', 'atribut', 'object', 'self'],
     parts: [
       {
-        part: 'def __init__(self, nama):',
+        part: 'def __init__(self, judul):',
         role: 'Method yang dijalankan otomatis saat object dibuat; nama & garis bawah ganda di dua sisinya.',
       },
       {
-        part: '    self.nama = nama',
+        part: '    self.judul = judul',
         role: 'Menyimpan data ke atribut milik object; self adalah object-nya sendiri.',
       },
       {
@@ -98,7 +98,7 @@ const content: Record<string, LessonContent> = {
         role: 'Membuat object baru sekaligus mengirim data yang mengisi atributnya.',
       },
       {
-        part: 'buku_a.nama',
+        part: 'buku_a.judul',
         role: 'Membaca atribut milik object; titik artinya "milik".',
       },
     ],
@@ -165,15 +165,15 @@ const content: Record<string, LessonContent> = {
     keywords: ['method', 'self', 'fungsi dalam class'],
     parts: [
       {
-        part: 'def tampilkan(self):',
+        part: 'def info(self):',
         role: 'Method buatan sendiri; self wajib ada di parameter pertama.',
       },
       {
-        part: '    print(self.judul)',
+        part: '        print(self.nama, "sisa", self.stok)',
         role: 'Memakai atribut object lewat self.',
       },
       {
-        part: 'buku_a.tampilkan()',
+        part: 'barang.info()',
         role: 'Memanggil method milik object; kurungnya tetap ditulis.',
       },
     ],

@@ -55,6 +55,7 @@ export default function Navbar() {
           >
             <Link
               to={routes.home}
+              aria-current={onHome ? 'page' : undefined}
               className={`${linkBase} ${onHome ? linkActive : linkIdle}`}
             >
               Beranda
@@ -64,6 +65,7 @@ export default function Navbar() {
             </Link>
             <Link
               to={routes.ringkasan}
+              aria-current={onRingkasan ? 'page' : undefined}
               className={`${linkBase} ${onRingkasan ? linkActive : linkIdle}`}
             >
               Ringkasan Sintaks
@@ -78,7 +80,10 @@ export default function Navbar() {
             <Link
               to={routes.home}
               aria-label="Beranda"
-              className="flex h-10 w-10 items-center justify-center rounded-xl text-ink-muted hover:bg-soft hover:text-soft-ink"
+              aria-current={onHome ? 'page' : undefined}
+              className={`flex h-10 w-10 items-center justify-center rounded-xl ${
+                onHome ? linkActive : linkIdle
+              }`}
             >
               <Home className="h-5 w-5" aria-hidden="true" />
             </Link>
@@ -92,7 +97,10 @@ export default function Navbar() {
             <Link
               to={routes.ringkasan}
               aria-label="Ringkasan Sintaks"
-              className="flex h-10 w-10 items-center justify-center rounded-xl text-ink-muted hover:bg-soft hover:text-soft-ink"
+              aria-current={onRingkasan ? 'page' : undefined}
+              className={`flex h-10 w-10 items-center justify-center rounded-xl ${
+                onRingkasan ? linkActive : linkIdle
+              }`}
             >
               <FileCode2 className="h-5 w-5" aria-hidden="true" />
             </Link>
@@ -111,7 +119,7 @@ export default function Navbar() {
           <Link
             to={ctaTo}
             aria-label={ctaLabel}
-            className="inline-flex h-10 min-w-10 shrink-0 items-center justify-center gap-2 rounded-xl bg-accent px-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover sm:h-auto sm:min-w-0 sm:px-4"
+            className="inline-flex h-10 min-w-10 shrink-0 items-center justify-center gap-2 rounded-xl bg-accent px-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover sm:min-w-0 sm:px-4"
           >
             <PlayCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span className="hidden sm:inline">{ctaLabel}</span>

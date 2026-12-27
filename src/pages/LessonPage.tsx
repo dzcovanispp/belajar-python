@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import {
   AlertTriangle,
   ArrowLeft,
@@ -18,6 +18,7 @@ import LessonSidebar, { SIDEBAR_ID } from '../components/layout/LessonSidebar'
 import { findLessonBySlug, lessonNeighbors } from '../data/sections/catalog'
 import type { CatalogLesson } from '../data/sections/catalog'
 import { useMediaQuery, WIDE_SCREEN_QUERY } from '../hooks/useMediaQuery'
+import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { progressStore, useProgress } from '../hooks/useProgress'
 import { routes } from '../routes'
 import type { CodeExample } from '../types/curriculum'
@@ -70,32 +71,26 @@ export default function LessonPage() {
   const lesson = slug ? findLessonBySlug(slug) : undefined
   const { isCompleted } = useProgress()
   const isWideScreen = useMediaQuery(WIDE_SCREEN_QUERY)
-  const [sidebarOpen, setSidebarOpen] = useState(true)
-
   // Di HP daftar materi mulai tertutup; di layar lebar mulai terbuka.
+  const [sidebarOpen, setSidebarOpen] = useState(isWideScreen)
+
+  // Ikuti perubahan lebar layar (misal jendela diubah ukurannya).
   useEffect(() => {
     setSidebarOpen(isWideScreen)
   }, [isWideScreen])
 
-  // Laci daftar materi di HP: tombol Esc menutup, dan halaman di belakang dikunci.
-  const isDrawer = sidebarOpen && !isWideScreen
-  useEffect(() => {
-    if (!isDrawer) return
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setSidebarOpen(false)
-    }
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    window.addEventListener('keydown', onKey)
-    return () => {
-      document.body.style.overflow = previousOverflow
-      window.removeEventListener('keydown', onKey)
-    }
-  }, [isDrawer])
+  const closeSidebar = useCallback(() => {
+    if (!isWideScreen) setSidebarOpen(false)
+  }, [isWideScreen])
 
   const { prev: prevLesson, next: nextLesson } = lesson
     ? lessonNeighbors(lesson.id)
     : {}
+
+  // Judul tab browser mengikuti materi yang sedang dibuka.
+  useDocumentTitle(
+    lesson ? `${lesson.id} ${lesson.title}` : 'Materi tidak ditemukan',
+  )
 
   // Catat materi terakhir yang dibuka.
   useEffect(() => {
@@ -108,10 +103,6 @@ export default function LessonPage() {
   const hasContent = Boolean(
     lesson?.summary || examples.length > 0 || parts.length > 0,
   )
-
-  const closeSidebar = () => {
-    if (!isWideScreen) setSidebarOpen(false)
-  }
 
   const finishAndNext = () => {
     if (!lesson) return
@@ -135,7 +126,7 @@ export default function LessonPage() {
               type="button"
               onClick={() => setSidebarOpen((open) => !open)}
               aria-expanded={sidebarOpen}
-              aria-controls={SIDEBAR_ID}
+              aria-controls={sidebarOpen ? SIDEBAR_ID : undefined}
               className="inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-3 py-2 text-sm font-medium text-ink transition-colors hover:border-hero-to/60 hover:bg-soft"
             >
               {sidebarOpen ? (
@@ -197,7 +188,8 @@ export default function LessonPage() {
                   {lesson.id} {lesson.title}
                   {isCompleted(lesson.id) && (
                     <CheckCircle2
-                      className="h-6 w-6 shrink-0 text-emerald-700"
+                      className="h-6 w-6 shrink-0 text-soft-ink"
+                      role="img"
                       aria-label="Materi sudah selesai"
                     />
                   )}

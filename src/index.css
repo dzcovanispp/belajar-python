@@ -81,8 +81,7 @@
   color: #bfd9f5;
 }
 
-.hljs-string,
-.hljs-meta .hljs-string {
+.hljs-string {
   color: #f2d98b;
 }
 

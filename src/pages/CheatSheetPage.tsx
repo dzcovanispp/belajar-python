@@ -4,6 +4,7 @@ import Container from '../components/layout/Container'
 import CodeBlock from '../components/lesson/CodeBlock'
 import { cheatSheet } from '../data/cheatsheet'
 import { sections } from '../data/sections/catalog'
+import { useDocumentTitle } from '../hooks/useDocumentTitle'
 
 interface CheatGroupView {
   sectionId: number
@@ -49,6 +50,7 @@ function splitIntoColumns(groups: CheatGroupView[], columnCount: number) {
 }
 
 export default function CheatSheetPage() {
+  useDocumentTitle('Ringkasan Sintaks')
   const [query, setQuery] = useState('')
 
   // Judul bagian diambil dari katalog (satu sumber), bukan ditulis ulang di data contekan.
@@ -112,14 +114,14 @@ export default function CheatSheetPage() {
             }}
             placeholder="Cari sintaks, misal: print, input, int..."
             aria-label="Cari sintaks"
-            className="w-full rounded-xl border border-line bg-page py-2.5 pl-9 pr-9 text-sm text-ink outline-none transition-colors focus:border-accent"
+            className="w-full rounded-xl border border-line bg-page py-2.5 pl-9 pr-12 text-sm text-ink outline-none transition-colors focus:border-accent"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery('')}
               aria-label="Hapus pencarian"
-              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-1 text-ink-muted transition-colors hover:bg-soft hover:text-soft-ink"
+              className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-soft hover:text-soft-ink"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>

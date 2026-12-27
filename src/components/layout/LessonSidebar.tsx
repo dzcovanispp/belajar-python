@@ -1,7 +1,8 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import { BookOpen, CheckCircle2, ChevronDown, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { sections } from '../../data/sections/catalog'
+import { useMediaQuery, WIDE_SCREEN_QUERY } from '../../hooks/useMediaQuery'
 import { useProgress } from '../../hooks/useProgress'
 import { routes } from '../../routes'
 
@@ -27,6 +28,9 @@ export default function LessonSidebar({
   onClose,
 }: LessonSidebarProps) {
   const { completed } = useProgress()
+  const isWideScreen = useMediaQuery(WIDE_SCREEN_QUERY)
+  const isDrawer = open && !isWideScreen
+  const asideRef = useRef<HTMLElement>(null)
   const [expanded, setExpanded] = useState<number | null>(() => {
     const current = sections.find((section) =>
       section.lessons.some((lesson) => lesson.id === currentLessonId),
@@ -42,6 +46,48 @@ export default function LessonSidebar({
     if (current) setExpanded(current.id)
   }, [currentLessonId])
 
+  // Laci di HP: fokus pindah ke daftar, Tab berputar di dalamnya, Esc menutup,
+  // dan halaman di belakang dikunci supaya tidak ikut ter-scroll.
+  useEffect(() => {
+    if (!isDrawer) return
+    const aside = asideRef.current
+    const previousFocus = document.activeElement as HTMLElement | null
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    aside?.focus()
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        onClose()
+        return
+      }
+      if (event.key !== 'Tab' || !aside) return
+      const focusables = aside.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled])',
+      )
+      if (focusables.length === 0) return
+      const first = focusables[0]
+      const last = focusables[focusables.length - 1]
+      const active = document.activeElement
+      if (event.shiftKey) {
+        if (active === first || active === aside) {
+          event.preventDefault()
+          last.focus()
+        }
+      } else if (active === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = previousOverflow
+      // Kembalikan fokus ke tombol yang tadi dipakai membuka daftar.
+      previousFocus?.focus()
+    }
+  }, [isDrawer, onClose])
+
   if (!open) return null
 
   return (
@@ -55,8 +101,10 @@ export default function LessonSidebar({
 
       <aside
         id={SIDEBAR_ID}
+        ref={asideRef}
+        tabIndex={-1}
         aria-label="Daftar materi"
-        className="fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col border-r border-line bg-surface lg:sticky lg:top-16 lg:z-10 lg:h-[calc(100vh-4rem)] lg:w-64 lg:max-w-none lg:shrink-0"
+        className="fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col border-r border-line bg-surface outline-none lg:sticky lg:top-16 lg:z-10 lg:h-[calc(100vh-4rem)] lg:w-64 lg:max-w-none lg:shrink-0"
       >
         <div className="flex items-center justify-between border-b border-line px-4 py-3">
           <span className="flex items-center gap-2 text-sm font-semibold text-ink">
@@ -67,7 +115,7 @@ export default function LessonSidebar({
             type="button"
             onClick={onClose}
             aria-label="Tutup daftar materi"
-            className="rounded-lg p-2 text-ink-muted transition-colors hover:bg-soft hover:text-soft-ink"
+            className="flex h-10 w-10 items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-soft hover:text-soft-ink"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -161,7 +209,8 @@ function SidebarItem({
         <span className="min-w-0 flex-1 leading-snug">{title}</span>
         {done && (
           <CheckCircle2
-            className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700"
+            className="mt-0.5 h-4 w-4 shrink-0 text-soft-ink"
+            role="img"
             aria-label="Sudah selesai"
           />
         )}

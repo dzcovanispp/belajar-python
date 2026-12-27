@@ -107,7 +107,7 @@ export default function QuickSearch({ open, onClose }: QuickSearchProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-ink/40 px-4 pt-24"
+      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-ink/40 px-4 py-6 sm:pt-24"
       role="dialog"
       aria-modal="true"
       aria-label="Cari materi cepat"
@@ -133,13 +133,13 @@ export default function QuickSearch({ open, onClose }: QuickSearchProps) {
             type="button"
             onClick={onClose}
             aria-label="Tutup pencarian"
-            className="rounded-lg p-2 text-ink-muted transition-colors hover:bg-soft hover:text-soft-ink"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-soft hover:text-soft-ink"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
-        <ul className="max-h-80 overflow-y-auto p-2 scroll-soft">
+        <ul className="max-h-[min(20rem,calc(100dvh-12rem))] overflow-y-auto p-2 scroll-soft">
           {results.length === 0 ? (
             <li className="px-3 py-6 text-center text-sm text-ink-muted">
               Belum ketemu. Coba kata lain.

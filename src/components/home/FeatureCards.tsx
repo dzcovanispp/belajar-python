@@ -41,7 +41,7 @@ export default function FeatureCards() {
             <Icon className="h-5 w-5" aria-hidden="true" />
           </span>
           <div className="min-w-0">
-            <h3 className="text-base font-semibold text-ink">{title}</h3>
+            <h2 className="text-base font-semibold text-ink">{title}</h2>
             <p className="mt-1 text-sm leading-snug text-ink-muted">
               {caption}
             </p>
