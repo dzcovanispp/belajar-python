@@ -339,7 +339,13 @@ export default function LessonPage() {
                   onClick={finishAndNext}
                   className="inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
                 >
-                  {isCompleted(lesson.id) ? 'Lanjut' : 'Tandai Selesai & Lanjut'}
+                  {nextLesson
+                    ? isCompleted(lesson.id)
+                      ? 'Lanjut'
+                      : 'Tandai Selesai & Lanjut'
+                    : isCompleted(lesson.id)
+                      ? 'Kembali ke Beranda'
+                      : 'Tandai Selesai'}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
               </nav>
