@@ -1,7 +1,14 @@
 import { useCallback, useState } from 'react'
-import { FileCode2, Home, LayoutGrid, PlayCircle, Search } from 'lucide-react'
+import {
+  ArrowLeft,
+  FileCode2,
+  Home,
+  LayoutGrid,
+  PlayCircle,
+  Search,
+} from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
-import { APP } from '../../config'
+import { APP, PORTAL } from '../../config'
 import { isCourseComplete, resumeLesson } from '../../data/sections/catalog'
 import { useProgress } from '../../hooks/useProgress'
 import { routes } from '../../routes'
@@ -31,7 +38,7 @@ export default function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur">
-        <Container className="flex h-16 items-center gap-1 sm:gap-3">
+        <Container className="flex h-16 items-center gap-0.5 sm:gap-2 lg:gap-3">
           <Link
             to={routes.home}
             className="flex shrink-0 items-center gap-2 text-ink"
@@ -49,9 +56,20 @@ export default function Navbar() {
             </span>
           </Link>
 
+          {/* Kembali ke portal utama. href biasa, jadi terbuka di tab yang sama. */}
+          <a
+            href={PORTAL.url}
+            aria-label={`Kembali ke ${PORTAL.label}`}
+            title={`Kembali ke ${PORTAL.label}`}
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center gap-1.5 rounded-full border border-line bg-surface text-sm font-medium text-ink-muted transition-colors hover:border-soft-ink hover:bg-soft hover:text-soft-ink max-[399px]:h-9 max-[399px]:w-9 md:w-auto md:px-3"
+          >
+            <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span className="hidden md:inline">{PORTAL.label}</span>
+          </a>
+
           <nav
             aria-label="Navigasi utama"
-            className="ml-auto hidden items-center gap-1 md:flex"
+            className="ml-auto hidden items-center gap-1 lg:flex"
           >
             <Link
               to={routes.home}
@@ -72,16 +90,16 @@ export default function Navbar() {
             </Link>
           </nav>
 
-          {/* Navigasi versi HP */}
+          {/* Navigasi versi HP & tablet */}
           <nav
             aria-label="Navigasi utama versi HP"
-            className="ml-auto flex items-center gap-0.5 md:hidden"
+            className="ml-auto flex items-center gap-0.5 lg:hidden"
           >
             <Link
               to={routes.home}
               aria-label="Beranda"
               aria-current={onHome ? 'page' : undefined}
-              className={`flex h-10 w-10 items-center justify-center rounded-xl ${
+              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl max-[399px]:h-9 max-[399px]:w-9 ${
                 onHome ? linkActive : linkIdle
               }`}
             >
@@ -90,7 +108,7 @@ export default function Navbar() {
             <Link
               to={routes.petaBagian}
               aria-label="Daftar Materi"
-              className="flex h-10 w-10 items-center justify-center rounded-xl text-ink-muted hover:bg-soft hover:text-soft-ink"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-ink-muted hover:bg-soft hover:text-soft-ink max-[399px]:h-9 max-[399px]:w-9"
             >
               <LayoutGrid className="h-5 w-5" aria-hidden="true" />
             </Link>
@@ -98,7 +116,7 @@ export default function Navbar() {
               to={routes.ringkasan}
               aria-label="Ringkasan Sintaks"
               aria-current={onRingkasan ? 'page' : undefined}
-              className={`flex h-10 w-10 items-center justify-center rounded-xl ${
+              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl max-[399px]:h-9 max-[399px]:w-9 ${
                 onRingkasan ? linkActive : linkIdle
               }`}
             >
@@ -111,7 +129,7 @@ export default function Navbar() {
             onClick={() => setSearchOpen(true)}
             aria-label="Cari materi cepat"
             aria-haspopup="dialog"
-            className="flex h-10 w-10 items-center justify-center rounded-xl text-ink-muted transition-colors hover:bg-soft hover:text-soft-ink"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-ink-muted transition-colors hover:bg-soft hover:text-soft-ink"
           >
             <Search className="h-5 w-5" aria-hidden="true" />
           </button>

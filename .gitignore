@@ -5,6 +5,10 @@ dist-ssr
 .DS_Store
 *.tsbuildinfo
 
+# semua catatan markdown tidak ikut ke repo, kecuali README
+*.md
+!README.md
+
 # dokumen kerja internal (tidak untuk publik)
 AGENTS.md
 CURRICULUM.md
