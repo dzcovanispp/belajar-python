@@ -1,0 +1,112 @@
+/* Tema: Sage (hijau daun redup) — terang, kalem, kontras tervalidasi WCAG AA. */
+@import "tailwindcss";
+
+@theme {
+  /* Warna dasar */
+  --color-page: #f6f7f3;
+  --color-surface: #ffffff;
+  --color-line: #dfe4dc;
+
+  /* Hijau sage */
+  --color-hero-from: #4f7a59;
+  --color-hero-to: #54805e;
+  --color-soft: #eaf0e8;
+  --color-soft-ink: #3a5a41;
+
+  /* Aksen tombol utama (teks putih 4.93:1) */
+  --color-accent: #4f7a59;
+  --color-accent-hover: #436a4c;
+
+  /* Tombol di atas hero (krem lembut, teks gelap 12:1) */
+  --color-cream: #f8f1e1;
+  --color-cream-hover: #efe6d2;
+
+  /* Kotak peringatan "Hati-hati!" (teks 7.1:1) */
+  --color-warn-soft: #f8f1e1;
+  --color-warn-ink: #6b4a12;
+
+  /* Teks & kode */
+  --color-ink: #25302a;
+  --color-ink-muted: #64746a;
+  --color-code: #242b26;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Cincin fokus yang jelas saat pindah pakai keyboard (Tab). */
+  :focus-visible {
+    outline: 2px solid var(--color-hero-from);
+    outline-offset: 2px;
+    border-radius: 0.5rem;
+  }
+}
+
+/* Scrollbar lembut agar tidak mencolok */
+@layer utilities {
+  .scroll-soft {
+    scrollbar-width: thin;
+    scrollbar-color: #c3ccc2 transparent;
+  }
+}
+
+/* Warna sintaks Python di atas latar gelap lembut (#242B26),
+   seluruhnya keluarga sage agar tidak mencolok. Semua >= 4.5:1. */
+.hljs-comment,
+.hljs-quote {
+  color: #8b9a8e;
+  font-style: italic;
+}
+
+.hljs-keyword,
+.hljs-meta .hljs-keyword {
+  color: #a8d5b5;
+}
+
+.hljs-built_in,
+.hljs-title.class_,
+.hljs-type {
+  color: #cfe8d6;
+}
+
+.hljs-string,
+.hljs-meta .hljs-string {
+  color: #e8d3a0;
+}
+
+.hljs-number,
+.hljs-literal {
+  color: #f0c987;
+}
+
+.hljs-title.function_,
+.hljs-title.function_.invoke__,
+.hljs-function .hljs-title {
+  color: #ffffff;
+}
+
+.hljs-params {
+  color: #d9e6dc;
+}
+
+.hljs-meta,
+.hljs-meta .hljs-string {
+  color: #b7d8c0;
+}
+
+.hljs-operator,
+.hljs-punctuation {
+  color: #c2ccc4;
+}

@@ -1,0 +1,21 @@
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+*.tsbuildinfo
+
+# dokumen kerja internal (tidak untuk publik)
+AGENTS.md
+CURRICULUM.md
+SPEC.md
+TASKS.md
+
+# bahan revisi mentah (logo sudah diolah ke public/)
+revisi/
+
+# arsip materi versi lama - tidak ikut di-deploy
+.archive/
+
+# folder CLI Vercel
+.vercel
