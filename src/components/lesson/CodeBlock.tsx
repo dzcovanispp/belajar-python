@@ -1,9 +1,6 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
-import hljs from 'highlight.js/lib/core'
-import python from 'highlight.js/lib/languages/python'
+import { highlightPerLine } from '../../lib/highlight'
 import type { CodeLine } from '../../types/curriculum'
-
-hljs.registerLanguage('python', python)
 
 export interface CodeBlockProps {
   /** Kode mentah (dipakai untuk highlight). */
@@ -14,52 +11,6 @@ export interface CodeBlockProps {
   label?: string
   /** Sembunyikan judul atas (dipakai kartu yang sudah punya judul sendiri). */
   hideHeader?: boolean
-}
-
-interface Segment {
-  text: string
-  className?: string
-}
-
-/** Pecah hasil highlight jadi potongan per baris supaya bisa diklik satu-satu. */
-function highlightPerLine(code: string): Segment[][] {
-  const html = hljs.highlight(code, { language: 'python' }).value
-  const root = new DOMParser().parseFromString(
-    `<div>${html}</div>`,
-    'text/html',
-  ).body.firstElementChild as HTMLElement | null
-
-  const result: Segment[][] = [[]]
-  if (!root) return result
-
-  const push = (text: string, className?: string) => {
-    if (!text) return
-    const parts = text.split('\n')
-    parts.forEach((part, index) => {
-      if (index > 0) result.push([])
-      if (part) result[result.length - 1].push({ text: part, className })
-    })
-  }
-
-  const walk = (node: Node, className?: string) => {
-    if (node.nodeType === Node.TEXT_NODE) {
-      push(node.textContent ?? '', className)
-      return
-    }
-    if (node.nodeType !== Node.ELEMENT_NODE) return
-    const el = node as HTMLElement
-    const cls =
-      [className, ...el.className.split(' ')].filter(Boolean).join(' ') ||
-      undefined
-    if (el.tagName === 'BR') {
-      result.push([])
-      return
-    }
-    el.childNodes.forEach((child) => walk(child, cls))
-  }
-
-  root.childNodes.forEach((node) => walk(node))
-  return result
 }
 
 /**

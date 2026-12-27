@@ -1,8 +1,8 @@
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Container from '../components/layout/Container'
-import FeatureCards from '../components/home/FeatureCards'
 import HeroBanner from '../components/home/HeroBanner'
+import InfoStrip from '../components/home/InfoStrip'
 import ProgressTools from '../components/home/ProgressTools'
 import {
   countCompletedLessons,
@@ -36,7 +36,7 @@ export default function HomePage() {
         allDone={allDone}
       />
 
-      <FeatureCards />
+      <InfoStrip />
 
       <Container
         id={routes.petaAnchorId}

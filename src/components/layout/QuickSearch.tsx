@@ -3,12 +3,8 @@ import { BookOpen, Search, X } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { allLessons } from '../../data/sections/catalog'
 import type { CatalogLesson } from '../../data/sections/catalog'
+import { quickSearch, useQuickSearchOpen } from '../../hooks/useQuickSearch'
 import { routes } from '../../routes'
-
-interface QuickSearchProps {
-  open: boolean
-  onClose: () => void
-}
 
 function scoreToken(lesson: CatalogLesson, token: string): number {
   const title = lesson.title.toLowerCase()
@@ -37,11 +33,37 @@ function score(lesson: CatalogLesson, query: string): number {
   return total
 }
 
-export default function QuickSearch({ open, onClose }: QuickSearchProps) {
+export default function QuickSearch() {
   const [query, setQuery] = useState('')
   const inputRef = useRef<HTMLInputElement>(null)
   const dialogRef = useRef<HTMLDivElement>(null)
   const navigate = useNavigate()
+  const open = useQuickSearchOpen()
+  const onClose = quickSearch.close
+
+  // Pintasan `/` membuka modal ini dari halaman mana pun (kecuali sedang mengetik).
+  useEffect(() => {
+    if (open) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey)
+        return
+      const target = event.target as HTMLElement | null
+      if (target) {
+        const tag = target.tagName
+        if (
+          tag === 'INPUT' ||
+          tag === 'TEXTAREA' ||
+          tag === 'SELECT' ||
+          target.isContentEditable
+        )
+          return
+      }
+      event.preventDefault()
+      quickSearch.open()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
 
   useEffect(() => {
     if (!open) return

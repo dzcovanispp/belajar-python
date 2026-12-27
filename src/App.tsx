@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Navbar from './components/layout/Navbar'
+import QuickSearch from './components/layout/QuickSearch'
 import CheatSheetPage from './pages/CheatSheetPage'
 import HomePage from './pages/HomePage'
 import LessonPage from './pages/LessonPage'
@@ -30,7 +31,17 @@ function ScrollToHash() {
       return
     }
     const target = findTarget(hash)
-    target?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    if (!target) {
+      window.scrollTo({ top: 0, behavior: 'instant' })
+      return
+    }
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+    target.scrollIntoView({
+      behavior: reduceMotion ? 'instant' : 'smooth',
+      block: 'start',
+    })
   }, [pathname, hash, key])
 
   return null
@@ -49,6 +60,7 @@ export default function App() {
           <Route path="*" element={<Navigate to={routes.home} replace />} />
         </Routes>
       </main>
+      <QuickSearch />
     </BrowserRouter>
   )
 }

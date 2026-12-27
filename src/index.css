@@ -6,6 +6,8 @@
   --color-page: #f5f8fc;
   --color-surface: #ffffff;
   --color-line: #e2e8f0;
+  /* Netral lebih gelap satu tingkat, hanya untuk pemisah tipis (misal garis miring breadcrumb) */
+  --color-line-strong: #cbd5e1;
 
   /* Biru */
   --color-hero-from: #1d4e89;
@@ -59,6 +61,58 @@
   .scroll-soft {
     scrollbar-width: thin;
     scrollbar-color: #c3cedc transparent;
+  }
+
+  /* Pola blueprint grid putih sangat halus untuk latar hero */
+  .hero-blueprint {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+    background-size: 34px 34px;
+  }
+
+  /* Masuk pelan dari bawah (dipasang bertahap lewat animationDelay) */
+  .fade-up {
+    animation: fade-up 320ms ease-out both;
+  }
+
+  /* Chip simbol yang mengambang sangat pelan di sekitar pratinjau kode hero */
+  .float-chip {
+    animation: float-chip 5.5s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float-chip {
+  from {
+    transform: translateY(-3px);
+  }
+  to {
+    transform: translateY(4px);
+  }
+}
+
+/* Pengguna yang minta gerakan minimal: matikan animasi & transisi. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
