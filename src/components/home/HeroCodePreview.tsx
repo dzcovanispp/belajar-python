@@ -89,13 +89,12 @@ const REDUCE_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
 
 /**
  * Mini editor Python di hero: 3 tab contoh, sorotan baris yang berjalan sendiri
- * tiap ~2,5 detik (berhenti saat kursor diarahkan atau baris diklik).
+ * tiap ~2,5 detik (berhenti saat fokus keyboard masuk atau baris diklik).
  */
 export default function HeroCodePreview() {
   const reduceMotion = useMediaQuery(REDUCE_MOTION_QUERY)
   const [tabId, setTabId] = useState(TABS[0].id)
   const [activeLine, setActiveLine] = useState(0)
-  const [hovered, setHovered] = useState(false)
   const [focused, setFocused] = useState(false)
   const [locked, setLocked] = useState(false)
 
@@ -105,15 +104,15 @@ export default function HeroCodePreview() {
     [tab],
   )
 
-  // Sorotan berpindah sendiri selama tidak di-hover, tidak difokus, dan tidak diklik.
+  // Sorotan berpindah sendiri terus, kecuali saat dipakai keyboard atau baris diklik.
   useEffect(() => {
-    if (reduceMotion || hovered || focused || locked) return
+    if (reduceMotion || focused || locked) return
     if (tab.lines.length < 2) return
     const timer = window.setInterval(() => {
       setActiveLine((index) => (index + 1) % tab.lines.length)
     }, ROTATE_MS)
     return () => window.clearInterval(timer)
-  }, [reduceMotion, hovered, focused, locked, tab])
+  }, [reduceMotion, focused, locked, tab])
 
   const pickTab = (id: string) => {
     setTabId(id)
@@ -176,12 +175,10 @@ export default function HeroCodePreview() {
 
       <div
         className="overflow-hidden rounded-2xl border border-white/15 bg-code shadow-[0_24px_50px_-24px_rgba(15,23,42,0.85)]"
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => {
-          setHovered(false)
-          setLocked(false)
+        onFocus={(event) => {
+          // Hanya fokus keyboard yang menjeda; klik mouse pada tab/baris tidak boleh mematikan sorotan.
+          if ((event.target as HTMLElement).matches(':focus-visible')) setFocused(true)
         }}
-        onFocus={() => setFocused(true)}
         onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget as Node | null))
             setFocused(false)
