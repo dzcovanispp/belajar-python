@@ -11,6 +11,8 @@ interface PreviewTab {
   id: string
   label: string
   lines: PreviewLine[]
+  /** Output asli program saat dijalankan dengan python3. */
+  output: string[]
 }
 
 /** Contoh kode pendek + arti tiap barisnya (bahasa sesederhana materi). */
@@ -36,6 +38,7 @@ const TABS: PreviewTab[] = [
         note: 'Isi variabel nama diambil lalu ikut dicetak.',
       },
     ],
+    output: ['Halo, dunia!', 'Hai, Budi'],
   },
   {
     id: 'loop',
@@ -58,6 +61,7 @@ const TABS: PreviewTab[] = [
         note: 'Setelah loop usai, baris ini jalan sekali saja.',
       },
     ],
+    output: ['Putaran 1', 'Putaran 2', 'Putaran 3', 'Selesai'],
   },
   {
     id: 'fungsi',
@@ -76,6 +80,7 @@ const TABS: PreviewTab[] = [
         note: 'Memanggil fungsi sapa supaya benar-benar jalan.',
       },
     ],
+    output: ['Halo, Budi'],
   },
 ]
 
@@ -120,34 +125,54 @@ export default function HeroCodePreview() {
 
   return (
     <div className="relative">
-      {/* Chip simbol kecil mengambang pelan (diam kalau gerakan dimatikan) */}
-      <span
+      {/* Jejak PCB tipis di belakang kartu (statis, tanpa animasi; kartu menutupi bagian tengah) */}
+      <svg
         aria-hidden="true"
-        className="float-chip pointer-events-none absolute -left-2 -top-3 z-10 rounded-lg border border-white/20 bg-white/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-white shadow-sm backdrop-blur-sm sm:-left-5 sm:top-2"
+        viewBox="0 0 460 300"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[calc(100%+44px)] w-[calc(100%+36px)] -translate-x-1/2 -translate-y-1/2 select-none sm:h-[calc(100%+64px)] sm:w-[calc(100%+64px)]"
       >
-        {'>>>'}
-      </span>
-      <span
-        aria-hidden="true"
-        style={{ animationDelay: '0.9s' }}
-        className="float-chip pointer-events-none absolute -right-1 top-10 z-10 rounded-lg border border-white/20 bg-white/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-white shadow-sm backdrop-blur-sm sm:-right-5"
-      >
-        :
-      </span>
-      <span
-        aria-hidden="true"
-        style={{ animationDelay: '1.8s' }}
-        className="float-chip pointer-events-none absolute -left-1 bottom-12 z-10 rounded-lg border border-white/20 bg-white/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-white shadow-sm backdrop-blur-sm sm:-left-6"
-      >
-        def
-      </span>
-      <span
-        aria-hidden="true"
-        style={{ animationDelay: '2.6s' }}
-        className="float-chip pointer-events-none absolute -bottom-3 right-6 z-10 rounded-lg border border-white/20 bg-white/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-white shadow-sm backdrop-blur-sm sm:right-10"
-      >
-        #
-      </span>
+        {/* 4 jalur putih transparan, sudut siku 45/90 derajat */}
+        <g
+          fill="none"
+          stroke="rgba(255,255,255,0.30)"
+          strokeWidth="1.1"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path vectorEffect="non-scaling-stroke" d="M84 76 H34 L10 52 V20" />
+          <path vectorEffect="non-scaling-stroke" d="M92 210 H40 L10 240 V268" />
+          <path vectorEffect="non-scaling-stroke" d="M380 66 H424 L448 42 V14" />
+          <path vectorEffect="non-scaling-stroke" d="M300 244 V294 H268" />
+        </g>
+
+        {/* 2 jalur kuning (aksen yang sama dengan tombol hero) */}
+        <g
+          fill="none"
+          stroke="#FFD966"
+          strokeOpacity="0.40"
+          strokeWidth="1.1"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path vectorEffect="non-scaling-stroke" d="M100 142 H46 L10 106 V84" />
+          <path vectorEffect="non-scaling-stroke" d="M366 150 H420 L452 118 V96" />
+        </g>
+
+        {/* Titik solder di ujung jalur */}
+        <g stroke="none">
+          <circle cx="10" cy="20" r="2.4" fill="rgba(255,255,255,0.55)" />
+          <circle cx="10" cy="268" r="2.4" fill="rgba(255,255,255,0.55)" />
+          <circle cx="268" cy="294" r="2.4" fill="rgba(255,255,255,0.55)" />
+          <circle cx="10" cy="84" r="2.4" fill="#FFD966" fillOpacity="0.65" />
+        </g>
+
+        {/* 2 via ring (lingkaran stroke, tanpa fill) */}
+        <g fill="none" strokeWidth="1.1">
+          <circle cx="448" cy="14" r="3" stroke="rgba(255,255,255,0.55)" />
+          <circle cx="452" cy="96" r="3" stroke="#FFD966" strokeOpacity="0.65" />
+        </g>
+      </svg>
 
       <div
         className="overflow-hidden rounded-2xl border border-white/15 bg-code shadow-[0_24px_50px_-24px_rgba(15,23,42,0.85)]"
@@ -200,7 +225,7 @@ export default function HeroCodePreview() {
         <div
           role="tabpanel"
           aria-label={`Contoh kode ${tab.label}`}
-          className="overflow-x-auto px-2 py-2 font-mono text-[12.5px] leading-6 scroll-soft"
+          className="min-h-[8.5rem] overflow-x-auto px-2 py-2 font-mono text-[12.5px] leading-6 scroll-soft"
         >
           {tab.lines.map((_line, index) => {
             const isActive = index === activeLine
@@ -243,6 +268,35 @@ export default function HeroCodePreview() {
             baris {activeLine + 1}
           </span>
           <span>{note}</span>
+        </div>
+
+        {/* Bar output terminal: semua tab ditumpuk di sel grid yang sama
+            supaya tinggi kartu tidak loncat saat pindah tab. */}
+        <div className="grid border-t border-white/10 bg-white/[0.04] px-3 py-2 font-mono text-[11.5px] leading-[1.45] text-soft">
+          {TABS.map((item) => {
+            const active = item.id === tab.id
+            return (
+              <div
+                key={item.id}
+                aria-hidden={!active}
+                className={`col-start-1 row-start-1 transition-opacity duration-200 ease-out ${
+                  active ? 'opacity-100' : 'pointer-events-none opacity-0'
+                }`}
+              >
+                {item.output.map((line, index) => (
+                  <div key={index} className="flex gap-1.5 whitespace-pre">
+                    <span
+                      aria-hidden="true"
+                      className="w-2 shrink-0 text-cream"
+                    >
+                      {index === 0 ? '>' : ''}
+                    </span>
+                    <span>{line}</span>
+                  </div>
+                ))}
+              </div>
+            )
+          })}
         </div>
       </div>
     </div>

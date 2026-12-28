@@ -75,11 +75,6 @@
   .fade-up {
     animation: fade-up 320ms ease-out both;
   }
-
-  /* Chip simbol yang mengambang sangat pelan di sekitar pratinjau kode hero */
-  .float-chip {
-    animation: float-chip 5.5s ease-in-out infinite alternate;
-  }
 }
 
 @keyframes fade-up {
@@ -90,15 +85,6 @@
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes float-chip {
-  from {
-    transform: translateY(-3px);
-  }
-  to {
-    transform: translateY(4px);
   }
 }
 
